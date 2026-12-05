@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+model/model.safetensors
+model/model.safetensors.partial
+model/model_fp16.safetensors
+*.safetensors

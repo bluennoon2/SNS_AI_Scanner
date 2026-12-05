@@ -1,0 +1,23 @@
+{
+  "filename": "model.safetensors",
+  "sha256": "b62378a303c7bee8b59924e2f1f2f9d09e969f31191c326b42fcb8a62c18a871",
+  "size": 218189756,
+  "part_bytes": 83886080,
+  "parts": [
+    {
+      "name": "model.safetensors.part00",
+      "size": 83886080,
+      "sha256": "7f78c28eec4a293557962199d3b8e3581811a82e46c764d59b8b0299f273ab82"
+    },
+    {
+      "name": "model.safetensors.part01",
+      "size": 83886080,
+      "sha256": "5aca687410418a7995d2f4423224636cdf47258e51dee9700cf3462c32ccaeeb"
+    },
+    {
+      "name": "model.safetensors.part02",
+      "size": 50417596,
+      "sha256": "936436976dde9c413d5db444f4b687e0bfd330e0bd2f2e6e529fba98fc42a613"
+    }
+  ]
+}
