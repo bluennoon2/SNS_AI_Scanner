@@ -2,7 +2,7 @@
 
 [SNS AI Scanner](https://github.com/bluennoon2/SNS_AI_Scanner)의 음성 분석을 담당합니다. 사용자가 유튜브·인스타그램 같은 SNS 영상 링크를 붙여넣으면, 영상에서 음성을 추출해 한국어 AI 합성 음성이 의심되는지 분석하는 것이 목표입니다. 분석 결과에는 파일 전체의 판정과 AI 음성 의심 구간의 시작·끝 시각이 포함됩니다.
 
-현재는 파일을 업로드해 CPU에서 분석할 수 있습니다. SNS 링크로 영상을 가져와 오디오를 추출하고 기존 분석기에 연결하는 기능은 개발 예정입니다.
+파일을 업로드해 CPU에서 분석할 수 있습니다. 유튜브 링크는 선택 구간의 음원을 추출해 모델 입력으로 저장할 수 있습니다.
 
 - **전체 검사**는 NII-Small이 4초 단위로 계산한 점수를 평균해 파일 전체의 AI 음성 의심 여부를 판단합니다.
 - **부분 검사**는 한국어 편집 데이터로 재학습한 BAM이 편집 경계 후보를 찾고, NII가 각 구간을 따로 검사해 AI 음성 의심 구간을 표시합니다.
@@ -43,6 +43,16 @@ BAM을 만들려면 공식 BAM 코드와 공식 가중치도 필요합니다(라
 - 가중치: BAM README 안내에 따라 160 ms BAM 체크포인트(`bam_checkpoint.zip`)와 `WavLM-Large.pt`를 받습니다. 모델 구조를 만드는 데 쓰이고, 실제 가중치는 `bam_ft_final.pt`로 덮어씁니다.
 
 ## 실행
+
+### 유튜브 선택 구간 전처리 (CPU)
+
+NumPy와 SciPy가 설치된 Python 환경에서 실행합니다. `yt-dlp`, FFmpeg와 Node.js 22 이상을 PATH에 두세요. 도구 경로를 직접 지정하려면 `--yt-dlp`와 `--ffmpeg`를 사용하세요.
+
+```bash
+python demo/youtube_audio.py "https://www.youtube.com/watch?v=YE7VzlLtp-4" --start 0:30 --end 0:40 --output clip.npy
+```
+
+시작·끝은 초, 분:초, 시:분:초로 입력할 수 있고 선택 길이는 최대 500초입니다. 영상의 오디오 트랙을 임시로 내려받고, FFmpeg로 선택 구간을 잘라 기존 데모 전처리에 넘깁니다. 결과 파일에는 16 kHz 모노 `float32` 파형이 담깁니다. 표준 출력의 JSON에는 단계별 시간과 앞쪽 무음을 잘라낸 뒤의 원본 영상 시각(`model_start_seconds`)이 포함됩니다.
 
 ### 공개 서비스 v1 (CPU)
 전체 검사 서버는 `service/`에서 `docker compose up`으로 실행합니다. 모델 해시는 `service/bundles/nii-small-v1/manifest.json`과 일치해야 합니다. [서비스 실행 안내](service/README.md)
